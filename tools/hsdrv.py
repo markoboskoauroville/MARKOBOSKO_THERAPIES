@@ -94,11 +94,11 @@ def volume_max():
 
 def fresh():
     sh(f'am force-stop {PKG}'); time.sleep(1)
-    sh(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1'); time.sleep(7)
+    sh(f'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p {PKG} >/dev/null 2>&1'); time.sleep(7)
 
 
 def front():
-    sh(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1'); time.sleep(2.5)
+    sh(f'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p {PKG} >/dev/null 2>&1'); time.sleep(2.5)
 
 
 def to_album_list(cat='Relaxation'):
